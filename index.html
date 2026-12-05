@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhotoResizeKaro - Photo Resize Online</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#111}
+header{background:#2563eb;color:#fff;padding:18px;text-align:center}
+header h1{margin:0;font-size:24px}
+header p{margin:5px 0 0;opacity:.9}
+.box{max-width:600px;margin:15px auto;background:#fff;padding:18px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+input,select{width:100%;padding:11px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+label{font-weight:bold;font-size:14px}
+button{width:100%;padding:13px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-size:17px;font-weight:bold;margin-top:10px}
+button.green{background:#16a34a}
+img{max-width:100%;border-radius:10px;margin-top:10px}
+.info{background:#eef2ff;padding:10px;border-radius:8px;font-size:14px;margin-top:10px}
+footer{text-align:center;padding:15px;color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>📸 PhotoResizeKaro</h1><p>Photo ko Size, KB aur Format me Resize Karo - Free</p></header>
+<div class="box">
+<label>1. Photo Chunein</label>
+<input type="file" id="file" accept="image/*">
+<label>2. Width (px)</label>
+<input type="number" id="w" value="800" placeholder="Ex: 800">
+<label>3. Height (px) - Khali chhodein to auto</label>
+<input type="number" id="h" placeholder="Auto">
+<label>4. Format</label>
+<select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select>
+<label>5. Quality (JPG ke liye)</label>
+<input type="range" id="q" min="10" max="100" value="80"><span id="qv">80%</span>
+<button onclick="resize()">Resize Karo</button>
+<div id="out"></div>
+</div>
+<div class="box"><h3>Kaise Use Karein?</h3><p>1. Photo chunein<br>2. Width dalein<br>3. Resize dabayein<br>4. Download karein - Ho gaya!</p></div>
+<footer>© 2026 PhotoResizeKaro - Free Online Tool</footer>
+<script>
+let img=new Image();let loaded=false;
+document.getElementById('file').addEventListener('change',e=>{
+let f=e.target.files[0];if(!f)return;
+let r=new FileReader();r.onload=ev=>{img.onload=()=>{loaded=true;document.getElementById('w').value=img.width>800?800:img.width;alert('Photo load ho gayi!')};img.src=ev.target.result};r.readAsDataURL(f);
+});
+document.getElementById('q').addEventListener('input',e=>{document.getElementById('qv').innerText=e.target.value+'%'});
+function resize(){
+if(!loaded){alert('Pehle photo chunein');return}
+let w=parseInt(document.getElementById('w').value)||img.width;
+let h=parseInt(document.getElementById('h').value)||Math.round(img.height*w/img.width);
+let c=document.createElement('canvas');c.width=w;c.height=h;
+c.getContext('2d').drawImage(img,0,0,w,h);
+let fmt=document.getElementById('format').value;
+let qual=parseInt(document.getElementById('q').value)/100;
+let url=c.toDataURL(fmt,qual);
+let size=Math.round(url.length*3/4/1024);
+document.getElementById('out').innerHTML='<div class="info">Naya Size: '+w+' x '+h+' px | Approx: '+size+' KB</div><img src="'+url+'"><a href="'+url+'" download="resized-photo.'+(fmt.split('/')[1])+'"><button class="green">⬇ Download Photo</button></a>';
+}
+</script>
+</body>
+</html>

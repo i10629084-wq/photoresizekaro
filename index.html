@@ -53,8 +53,10 @@ let c=document.createElement('canvas');c.width=w;c.height=h;
 c.getContext('2d').drawImage(img,0,0,w,h);
 let fmt=document.getElementById('format').value;
 let qual=parseInt(document.getElementById('q').value)/100;let kbT=document.getElementById('kbTarget').value;
-if(kbT>0){qual=0.9;}
-let url=c.toDataURL(fmt,qual);
+let url;
+let q=qual;
+do{ url=canvas.toDataURL('image/jpeg',q); q=q-0.05; }while(kbT>0 && url.length*0.75 > kbT*1024 && q>0.05);
+
 let size=Math.round(url.length*3/4/1024);
 document.getElementById('out').innerHTML='<div class="info">Naya Size: '+w+' x '+h+' px | Approx: '+size+' KB</div><img src="'+url+'"><a href="'+url+'" download="resized-photo.'+(fmt.split('/')[1])+'"><button class="green">⬇ Download Photo</button></a>';
 }
